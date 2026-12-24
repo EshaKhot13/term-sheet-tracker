@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://dgovthmbrtrqsomuecof.supabase.co; base-uri 'none'; form-action 'self'">
+<title>Term sheet tracker</title><link rel="stylesheet" href="style.css"></head><body>
+<form id="login" class="card" hidden><h1>Term sheet tracker</h1><p class="sub">Sign in with your team account.</p>
+<label>Email<input id="em" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+<button class="btn main">Sign in</button><p class="err" id="lerr" role="alert"></p></form>
+<main id="app" hidden><header><div><h1>Term sheet tracker</h1><p class="sub" id="asof"></p></div>
+<div class="acts"><button class="btn main" id="add">Add term sheet</button><button class="btn" id="chg">Change password</button><button class="btn" id="out">Sign out</button></div></header>
+<p class="sub" id="msg" role="status"></p>
+<section id="alerts"><h2 style="margin-top:18px">Needs attention</h2><div class="tabs" id="tabs"></div><p class="sub" id="ahelp"></p><div class="card scroll"><table id="atab"></table></div></section>
+<h2>What is closed</h2><p class="sub">Closed means the portal shows the term sheet as Live and it is within its dates today.</p><div class="card kpis" id="kpis"></div>
+<div class="card scroll" style="margin-top:12px"><table id="locs"></table></div>
+<h2>Brand by location</h2><p class="sub">The current position for each brand and store. Fees are per month: total agreement value divided by the months in the term.</p>
+<div class="filters"><input id="gq" type="search" placeholder="Search brand" aria-label="Search brand in grid"></div><div class="card scroll"><table id="grid"></table></div>
+<h2>All term sheets</h2><p class="sub">Every row read from the portal, including older ones. Click a column heading to sort, or a brand to edit it.</p>
+<div class="filters"><input id="q" type="search" placeholder="Search brand or term sheet ID" aria-label="Search term sheets"><select id="fl" aria-label="Location"></select><select id="fs" aria-label="Status"></select><span class="d" id="cnt"></span></div>
+<div class="card scroll"><table id="all"></table></div>
+<details><summary>Recent changes</summary><div class="card scroll" style="margin-top:10px"><table id="log"></table></div></details>
+<details><summary>How to read this, and what to double-check</summary><ul id="notes"></ul></details>
+</main>
+<dialog id="dlg"><form id="f"><h2 id="ft" style="margin:0 0 12px"></h2><div class="two">
+<label>Brand<input name="brand" list="bl" required maxlength="120"></label><label>Location<select name="location"><option>Delhi</option><option>Hyderabad</option><option>Mumbai</option><option>Pune</option><option>Online</option><option>Model Town</option></select></label>
+<label>Start date<input name="start_date" type="date" required></label><label>End date<input name="end_date" type="date" required></label>
+<label>Agreement status<select name="status"><option>Pending</option><option>Vendor review</option><option>Approved by vendor</option><option>Live</option><option>Expired</option></select></label><label>Addendum status<select name="addendum"><option>Pending</option><option>Vendor review</option><option>Approved by vendor</option><option>Approved by admin</option><option>Live</option><option>Expired</option></select></label>
+<label>Total agreement value (₹)<input name="value" type="number" min="0" step="any"></label><label>Term sheet ID<input name="portal_id"></label></div>
+<h3>Agreed terms for this brand and location</h3><p class="sub">Shared by every term sheet for this brand at this location.</p><div class="two">
+<label>Model<select name="d_model"><option>-</option><option>AND</option><option>OR</option><option>Commission Only</option><option>Outright</option><option>Not in H&amp;W</option></select></label><label>Margin (%)<input name="d_margin" type="number" min="0" max="100" step="any"></label>
+<label>Fixed fee per month (₹)<input name="d_fixed_fee" type="number" min="0" step="any"></label><label>Revenue sheet status<select name="d_status"><option>-</option><option>Live</option><option>Not Live</option><option>Approved on mail</option><option>NA</option></select></label></div>
+<datalist id="bl"></datalist><p class="d" id="fby"></p><p class="err" id="ferr" role="alert"></p>
+<div class="acts"><button class="btn main" id="save">Save</button><button type="button" class="btn" id="cancel">Cancel</button><button type="button" class="btn del" id="del">Delete</button></div></form></dialog>
+<dialog id="pd"><form id="pf"><h2 style="margin:0 0 12px">Change password</h2><label>New password (at least 12 characters)<input name="p" type="password" minlength="12" autocomplete="new-password" required></label><p class="err" id="perr" role="alert"></p><div class="acts"><button class="btn main">Save password</button><button type="button" class="btn" id="pc">Cancel</button></div></form></dialog>
+<script src="config.js"></script><script src="app.js"></script></body></html>
