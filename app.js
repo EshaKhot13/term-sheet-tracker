@@ -90,9 +90,16 @@ $('f').onsubmit=async e=>{e.preventDefault();$('ferr').textContent='';const b={b
 $('del').onclick=async()=>{if($('del').textContent=='Delete')return $('del').textContent='Click again to delete';try{const r=await api(`term_sheets?id=eq.${ed.id}&updated_at=eq.${q(ed.updated_at)}`,'DELETE');if(!r.length)throw Error(CLASH);$('dlg').close();await load();$('msg').textContent='Deleted.'}catch(x){$('ferr').textContent=x.message}};
 $('cancel').onclick=()=>{$('dlg').close();refresh()};$('add').onclick=()=>open_(null);
 $('app').addEventListener('click',e=>{const t=e.target.closest('[data-id],[data-new]');if(!t)return;if(t.dataset.id){const r=DB.sh.find(x=>x.id==t.dataset.id);if(r)open_(r)}else{const[brand,location]=t.dataset.new.split('|');open_(null,{brand,location})}});
-$('login').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';try{keep(await auth('token?grant_type=password',{email:$('em').value.trim(),password:$('pw').value}));$('pw').value='';await load()}catch(x){$('lerr').textContent=x.message}};
+$('login').onsubmit=async e=>{e.preventDefault();$('lerr').textContent='';try{keep(await auth('token?grant_type=password',{email:$('em').value.trim(),password:$('pw').value}));$('pw').value='';await load()}catch(x){$('lerr').textContent=x.message=='Invalid login credentials'?'Email or password is not right. Check the spelling of both.':x.message}};
 $('out').onclick=async()=>{const t=ses?.at;signedOut();auth('logout?scope=local',null,'POST',t).catch(()=>{})};
 $('chg').onclick=()=>{$('pf').reset();$('perr').textContent='';$('pd').showModal()};$('pc').onclick=()=>$('pd').close();
 $('pf').onsubmit=async e=>{e.preventDefault();try{await auth('user',{password:$('pf').elements.p.value},'PUT',await token());$('pf').reset();$('pd').close();$('msg').textContent='Password changed.'}catch(x){$('perr').textContent=x.message}};
 setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);
-ses?load().catch(e=>{if(ses){$('app').hidden=true;signedOut('Could not load: '+e.message)}}):signedOut();
+// Password links from Supabase emails come back here with the result in the address after "#".
+async function start(){const h=new URLSearchParams(location.hash.slice(1)),bad=h.get('error_description'),at=h.get('access_token'),reset=at&&['recovery','invite'].includes(h.get('type'));
+ if(bad||at)history.replaceState(null,'',location.pathname);
+ if(bad)return signedOut('That link has expired or was already used. Ask for a new one.');
+ if(reset){try{const u=await auth('user',undefined,'GET',at);keep({access_token:at,refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600,user:u})}catch{return signedOut('That link has expired or was already used. Ask for a new one.')}}
+ if(!ses)return signedOut();
+ try{await load();if(reset&&ses)$('chg').click()}catch(e){if(ses)signedOut('Could not load: '+e.message)}}
+start();
